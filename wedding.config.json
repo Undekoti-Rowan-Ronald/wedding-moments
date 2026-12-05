@@ -168,6 +168,15 @@
       "url": "https://photos.app.goo.gl/jCWaz3Z7ZzbqagEr6",
       "guestsCanAdd": true
     },
+        "games": {
+      "wordSearch": {
+        "enabled": true,
+        "words": ["LOVE", "FAITH", "BLESSING", "FAMILY", "BRIDE", "GROOM", "WEDDING"]
+      },
+      "memoryMatch": {
+        "enabled": true
+      }
+    },
     "languageSwitcher": true,
     "whatsappShare": true,
     "qrCode": { "enabled": false },
@@ -202,4 +211,5 @@
     "YouTube live stream link (add before or on the wedding day)",
     "Google Photos shared album link (add on or after the wedding day)"
   ]
+  
 }

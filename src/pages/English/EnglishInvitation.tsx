@@ -1,3 +1,4 @@
+import Activities from '../../sections/Activities'
 import Closing from '../../sections/Closing'
 import Countdown from '../../sections/Countdown'
 import Couple from '../../sections/Couple'
@@ -22,6 +23,7 @@ export default function EnglishInvitation() {
       <Venue language="en" kind="reception" />
       <LiveStream language="en" />
       <PhotoAlbum language="en" />
+      <Activities language="en" />
       <Closing language="en" />
     </main>
   )

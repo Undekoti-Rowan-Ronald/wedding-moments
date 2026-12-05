@@ -1,3 +1,4 @@
+import Activities from '../../sections/Activities'
 import Closing from '../../sections/Closing'
 import Countdown from '../../sections/Countdown'
 import Couple from '../../sections/Couple'
@@ -22,6 +23,7 @@ export default function TeluguInvitation() {
       <Venue language="te" kind="reception" />
       <LiveStream language="te" />
       <PhotoAlbum language="te" />
+      <Activities language="te" />
       <Closing language="te" />
     </main>
   )

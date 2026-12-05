@@ -144,6 +144,10 @@ export interface WeddingConfig {
       url: string | null
       guestsCanAdd: boolean
     }
+      games: {
+      wordSearch: { enabled: boolean; words: string[] }
+      memoryMatch: { enabled: boolean }
+    }
     languageSwitcher: boolean
     whatsappShare: boolean
     qrCode: { enabled: boolean }
