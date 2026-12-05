@@ -1,0 +1,48 @@
+/* Design tokens: the single place for colours, fonts, spacing and sizes.
+   Palette values mirror wedding.config.json -> design.palette. */
+:root {
+  /* Palette */
+  --color-ivory: #f7f2e8;
+  --color-pearl: #fffdf8;
+  --color-gold: #c6a66b; /* decoration only: lines, borders, ornaments */
+  --color-gold-text: #7a5f26; /* readable gold for text (about 5.5:1 on ivory) */
+  --color-forest: #263d32;
+  --color-charcoal: #302c28;
+  --color-charcoal-soft: #5a544d; /* secondary text (about 6.5:1 on ivory) */
+  --color-line: rgba(198, 166, 107, 0.45);
+
+  /* Fonts */
+  --font-heading: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-telugu: 'Noto Sans Telugu', 'Inter', system-ui, sans-serif;
+
+  /* Fluid type scale: grows smoothly from phone to desktop */
+  --text-sm: clamp(0.875rem, 0.85rem + 0.1vw, 0.95rem);
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --text-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.3rem);
+  --text-xl: clamp(1.4rem, 1.2rem + 1vw, 1.9rem);
+  --text-2xl: clamp(1.9rem, 1.4rem + 2.4vw, 3rem);
+  --text-3xl: clamp(2.4rem, 1.6rem + 4vw, 4.6rem);
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --section-pad: clamp(3.5rem, 8vw, 7rem);
+  --gutter: clamp(1.25rem, 5vw, 2.5rem);
+
+  /* Layout */
+  --content-width: 68rem;
+  --reading-width: 38rem;
+
+  /* Shape and motion */
+  --radius: 0.5rem;
+  --shadow-soft: 0 10px 30px rgba(48, 44, 40, 0.1);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --duration: 600ms;
+}

@@ -1,0 +1,187 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 6rem var(--gutter) 4rem; /* top space keeps clear of the language switcher */
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 18%, var(--color-pearl), transparent 65%),
+    var(--color-ivory);
+}
+
+/* Fine gold frame around the whole screen */
+.hero__frame {
+  position: absolute;
+  inset: clamp(0.6rem, 2vw, 1.25rem);
+  border: 1px solid var(--color-line);
+  pointer-events: none;
+}
+
+.hero__frame::after {
+  content: '';
+  position: absolute;
+  inset: 0.4rem;
+  border: 1px solid var(--color-line);
+  opacity: 0.55;
+}
+
+.hero__inner {
+  position: relative;
+  width: min(100%, 44rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.hero__art {
+  width: min(58vw, 14rem);
+  height: auto;
+  color: var(--color-gold);
+}
+
+.hero__title {
+  font-size: var(--text-3xl);
+}
+
+.hero__tagline {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: var(--text-xl);
+  color: var(--color-charcoal-soft);
+}
+
+:lang(te) .hero__tagline {
+  font-family: var(--font-telugu);
+  font-style: normal;
+  font-size: var(--text-lg);
+}
+
+.hero__divider {
+  width: min(60vw, 14rem);
+  height: auto;
+  color: var(--color-gold);
+}
+
+.hero__names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.hero__name {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: var(--text-2xl);
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  color: var(--color-forest);
+}
+
+.hero__with {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: var(--text-lg);
+  color: var(--color-gold-text);
+}
+
+:lang(te) .hero__with {
+  font-family: var(--font-telugu);
+  font-style: normal;
+  font-size: var(--text-base);
+}
+
+.hero__details {
+  margin-top: var(--space-4);
+  padding-top: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  border-top: 1px solid var(--color-line);
+}
+
+.hero__weekday {
+  font-size: var(--text-sm);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold-text);
+}
+
+.hero__date {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--color-charcoal);
+}
+
+:lang(te) .hero__date {
+  font-family: var(--font-telugu);
+  letter-spacing: 0.02em;
+}
+
+.hero__venue {
+  font-size: var(--text-lg);
+  color: var(--color-charcoal-soft);
+}
+
+/* ---------- Entrance animation (starts after the envelope opens) ---------- */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.hero [data-reveal],
+.hero__art,
+.hero__divider {
+  opacity: 0;
+}
+
+.hero .draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.is-revealed .hero [data-reveal] {
+  animation: hero-rise 900ms var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 140ms);
+}
+
+.is-revealed .hero__art {
+  animation: hero-rise 900ms var(--ease) 140ms both;
+}
+
+.is-revealed .hero__art .draw {
+  animation: hero-draw 2200ms var(--ease) 300ms both;
+}
+
+.is-revealed .hero__divider {
+  animation: hero-rise 900ms var(--ease) 700ms both;
+}
+
+/* Telugu names use the Telugu font and no letter-spacing */
+.hero__name:lang(te) {
+  font-family: var(--font-telugu);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.5;
+}

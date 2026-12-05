@@ -1,0 +1,101 @@
+.countdown {
+  background: var(--color-forest);
+  color: var(--color-pearl);
+}
+
+.countdown .eyebrow {
+  /* light gold on dark green: strong contrast */
+  color: #e2c98f;
+}
+
+.countdown .gold-rule {
+  background: linear-gradient(90deg, transparent, #c6a66b, transparent);
+}
+
+.countdown__target {
+  margin-top: var(--space-2);
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: var(--text-xl);
+  color: var(--color-pearl);
+}
+
+:lang(te) .countdown__target {
+  font-family: var(--font-telugu);
+  font-style: normal;
+  font-size: var(--text-lg);
+}
+
+.countdown__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  max-width: 34rem;
+  margin: var(--space-12) auto 0;
+}
+
+@media (min-width: 40rem) {
+  .countdown__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 40rem;
+  }
+}
+
+.countdown__unit {
+  padding: var(--space-6) var(--space-2);
+  border: 1px solid rgba(198, 166, 107, 0.6);
+  border-radius: var(--radius);
+  background: rgba(255, 253, 248, 0.05);
+}
+
+.countdown__number {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums; /* digits keep equal width, so nothing jiggles */
+  color: #f1dfb3;
+}
+
+.countdown__unit-label {
+  display: block;
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-pearl);
+}
+
+:lang(te) .countdown__unit-label {
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.countdown__done {
+  max-width: var(--reading-width);
+  margin: var(--space-8) auto 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  line-height: 1.35;
+  color: #f1dfb3;
+}
+
+:lang(te) .countdown__done {
+  font-family: var(--font-telugu);
+  font-size: var(--text-xl);
+  line-height: 1.8;
+}
+
+/* Text for screen readers only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

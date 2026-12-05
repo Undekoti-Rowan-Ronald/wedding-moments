@@ -1,0 +1,92 @@
+.venue {
+  background: var(--color-ivory);
+}
+
+.venue--alt {
+  background: var(--color-pearl);
+  border-block: 1px solid var(--color-line);
+}
+
+.venue__card {
+  max-width: 36rem;
+  margin: var(--space-8) auto 0;
+  padding: clamp(1.75rem, 5vw, 3rem) clamp(1.25rem, 5vw, 2.5rem);
+  background: var(--color-pearl);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  outline: 1px solid var(--color-line);
+  outline-offset: -0.5rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.venue--alt .venue__card {
+  background: var(--color-ivory);
+}
+
+.venue__name {
+  font-size: var(--text-2xl);
+}
+
+.venue__rows {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: var(--space-8);
+  text-align: center;
+}
+
+.venue__label {
+  font-size: var(--text-sm);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold-text);
+}
+
+:lang(te) .venue__label {
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.venue__value {
+  margin-top: var(--space-1);
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  line-height: 1.35;
+  color: var(--color-charcoal);
+}
+
+:lang(te) .venue__value {
+  font-family: var(--font-telugu);
+  font-size: var(--text-lg);
+  line-height: 1.7;
+}
+
+.venue__value--address {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--color-charcoal-soft);
+}
+
+.venue__value--pending {
+  font-style: italic;
+  color: var(--color-charcoal-soft);
+}
+
+.venue__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+}
+
+.venue__actions .btn {
+  min-width: 13rem;
+}
+
+.btn__icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+}

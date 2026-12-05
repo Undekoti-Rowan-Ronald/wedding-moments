@@ -1,0 +1,205 @@
+{
+  "_readme": "Edit values only. Keep the quotes, commas and brackets. Use null (no quotes) for unknown values. Dates are YYYY-MM-DD. Times are 24-hour HH:MM, for example 10:30. Never put private phone numbers or the family home address in this file: it is published with the website.",
+  "project": {
+    "title": "The Undekoti Wedding",
+    "tagline": "A Celebration of Love, Faith & Togetherness",
+    "invitationPerspective": "bride_side",
+    "invitingFamily": "Undekoti family",
+    "weddingType": "Christian wedding",
+    "date": "2027-02-03",
+    "timeZone": "Asia/Kolkata",
+    "hosting": {
+      "provider": "GitHub Pages",
+      "customDomain": null,
+      "repositoryName": "the-undekoti-wedding"
+    }
+  },
+  "couple": {
+    "bride": {
+      "displayName": "UNDEKOTI KRUPA RITHIKA",
+      "teluguName": "ఉండేకోటి కృపా రిథికా",
+      "fullNameConfirmed": true,
+      "qualification": "MDS",
+      "profession": "Dental Doctor"
+    },
+    "groom": {
+      "displayName": "TEJOVANTH",
+      "teluguName": "తేజోవంత్",
+      "fullName": null,
+      "fullNameStatus": "TO_BE_CONFIRMED",
+      "qualification": "M.Tech in Civil Engineering",
+      "profession": "Government Employee",
+      "designation": "Assistant Executive Engineer",
+      "organization": "GHMC, Hyderabad"
+    }
+  },
+  "families": {
+    "brideSide": {
+      "father": "UNDEKOTI RICHARD PREM KUMAR",
+      "mother": "NARIMALLA SUNITHA GRACE",
+      "brother": "UNDEKOTI ROWAN RONALD",
+      "contacts": [
+        {
+          "label": "Bride's father",
+          "phone": null,
+          "whatsapp": true,
+          "publiclyDisplay": false
+        },
+        {
+          "label": "Bride's brother",
+          "phone": null,
+          "whatsapp": true,
+          "publiclyDisplay": false
+        }
+      ]
+    },
+    "groomSide": {
+      "father": "VARAPRASAD",
+      "mother": "JYOTHI"
+    }
+  },
+  "events": {
+    "ceremony": {
+      "name": "Wedding Ceremony",
+      "date": "2027-02-03",
+      "time": null,
+      "timeStatus": "TO_BE_DECIDED",
+      "venueName": "Bethany MB Church",
+      "address": "CN-1-39/1, Bethany MB Church, Jadcherla, Telangana 509301, India",
+      "mapsUrl": "https://maps.app.goo.gl/qAMD3fReV2eDrzCG8"
+    },
+    "reception": {
+      "name": "Wedding Reception",
+      "date": "2027-02-03",
+      "time": null,
+      "timeStatus": "TO_BE_DECIDED",
+      "venueName": "White House Convention",
+      "address": "Appana Palli, Backside Hyundai showroom, Hyderabad Rd, Mahbubnagar, Telangana 509002, India",
+      "mapsUrl": "https://maps.app.goo.gl/XF7TqCy7hRsTKY358"
+    }
+  },
+  "languages": {
+    "default": "en",
+    "available": ["en", "te"],
+    "mode": "separate_complete_experiences",
+    "english": {
+      "invitationHeading": "The Undekoti Wedding",
+      "tagline": "A Celebration of Love, Faith & Togetherness",
+      "openingLine": "In the grace of God, with grateful hearts and His abundant blessings,",
+      "familyInvitation": "The Undekoti family joyfully invites you to celebrate the wedding of their beloved daughter, Krupa Rithika, with Tejovanth. Your gracious presence and prayers will make this blessed occasion even more meaningful.",
+      "pendingTimeLabel": "Time to be announced"
+    },
+    "telugu": {
+      "invitationHeading": "ది ఉండేకోటి వివాహ మహోత్సవం",
+      "tagline": "ప్రేమ, విశ్వాసం మరియు ఆత్మీయతల వేడుక",
+      "openingLine": "దేవుని కృపతో, కృతజ్ఞతతో నిండిన హృదయాలతో, ఆయన సమృద్ధి ఆశీర్వాదాలతో,",
+      "familyInvitation": "ఉండేకోటి కుటుంబం తమ ప్రియమైన కుమార్తె కృపా రిథికా వివాహాన్ని తేజోవంత్‌తో జరుపుకోవడానికి మిమ్మల్ని సంతోషంగా ఆహ్వానిస్తోంది. మీ ఆత్మీయ రాక మరియు ప్రార్థనలు ఈ ఆశీర్వాదభరిత సందర్భాన్ని మరింత అర్థవంతం చేస్తాయి.",
+      "translationStatus": "DRAFT_REQUIRES_FAMILY_REVIEW",
+      "pendingTimeLabel": "సమయం త్వరలో తెలియజేయబడుతుంది"
+    }
+  },
+  "scripture": {
+    "reference": "1 Corinthians 13:13",
+    "translation": null,
+    "translationStatus": "VERSION_TO_BE_APPROVED",
+    "proposedEnglishText": "And now these three remain: faith, hope and love. But the greatest of these is love.",
+    "teluguReference": "1 కొరింథీయులకు 13:13",
+    "teluguText": null,
+    "teluguTranslation": null,
+    "teluguStatus": "TELUGU_TEXT_TO_BE_PROVIDED",
+    "publishOnlyAfterTextAndTranslationAreVerified": true
+  },
+  "countdown": {
+    "enabled": true,
+    "timeZone": "Asia/Kolkata",
+    "targetDate": "2027-02-03",
+    "targetTime": "00:00:00",
+    "targetTimeStatus": "PROVISIONAL_MIDNIGHT_UNTIL_CEREMONY_TIME_CONFIRMED",
+    "showDays": true,
+    "showHours": true,
+    "showMinutes": true,
+    "showSeconds": true,
+    "completionMessage": "Today, we celebrate a beautiful beginning. Thank you for being part of our joy."
+  },
+  "design": {
+    "direction": "Luxury elegant Christian invitation",
+    "palette": {
+      "warmIvory": "#F7F2E8",
+      "champagneGold": "#C6A66B",
+      "pearlWhite": "#FFFDF8",
+      "deepForestGreen": "#263D32",
+      "warmCharcoal": "#302C28"
+    },
+    "photographyPolicy": "Photo-independent design; optional approved family photographs only",
+    "stockPhotographyAllowed": false,
+    "churchPhotoDisplay": false,
+    "optionalFamilyPhotos": {
+      "enabled": true,
+      "maximumCount": 2,
+      "items": ["family_image.JPG"]
+    },
+    "illustrations": [
+      "Fine-line church architecture",
+      "Tasteful Christian cross",
+      "Elegant floral line art",
+      "Invitation ornaments and borders"
+    ],
+    "fonts": {
+      "latinHeading": "Elegant serif",
+      "latinBody": "Readable sans-serif",
+      "telugu": "Noto Sans Telugu"
+    }
+  },
+  "features": {
+    "rsvp": { "enabled": false },
+    "music": {
+      "enabled": false,
+      "autoplay": false,
+      "type": "Christian instrumental",
+      "audioPath": null,
+      "licenseConfirmed": false
+    },
+    "liveStream": {
+      "enabled": true,
+      "youtubeUrl": "https://www.youtube.com/watch?v=lbYf3OiL9Uc"
+    },
+    "photoAlbum": {
+      "enabled": true,
+      "url": "https://photos.app.goo.gl/jCWaz3Z7ZzbqagEr6",
+      "guestsCanAdd": true
+    },
+    "languageSwitcher": true,
+    "whatsappShare": true,
+    "qrCode": { "enabled": false },
+    "calendarLinks": {
+      "enabled": true,
+      "requireConfirmedEventTime": true
+    },
+    "familyContactLinks": {
+      "enabled": false,
+      "requireExplicitPublicApproval": true
+    }
+  },
+  "privacy": {
+    "familyHomeAddressIncluded": false,
+    "familyHomeMapsLinkIncluded": false,
+    "publishPhoneNumbers": false,
+    "publishFamilyPhotosOnlyWithApproval": true,
+    "analyticsEnabled": false
+  },
+  "pendingInformation": [
+    "Groom's complete name and surname",
+    "Church ceremony time",
+    "Reception time",
+    "Final approved English invitation wording",
+    "Final Telugu translation and preferred Telugu name spellings",
+    "Bible translation/version approval",
+    "Whether one or two family photographs will be supplied",
+    "Whether licensed Christian instrumental audio will be supplied",
+    "Whether any family contact number may be publicly displayed",
+    "GitHub username and final repository name",
+    "Whether a QR code is required",
+    "YouTube live stream link (add before or on the wedding day)",
+    "Google Photos shared album link (add on or after the wedding day)"
+  ]
+}

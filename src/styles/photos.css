@@ -1,0 +1,41 @@
+.photos {
+  background: var(--color-ivory);
+}
+
+.photos__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  justify-items: center;
+  margin-top: var(--space-12);
+}
+
+@media (min-width: 40rem) {
+  .photos__grid--two {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.photos__frame {
+  /* ---- TUNE THESE TWO NUMBERS ----
+     --photo-x: which part of the picture stays visible, sideways.
+                0% = left edge of the photo, 50% = centre, 100% = right edge.
+     --photo-y: same idea, up and down. 0% = top, 100% = bottom. */
+  --photo-x: 74%;
+  --photo-y: 30%;
+
+  width: min(100%, 24rem);
+  padding: 0.6rem;
+  background: var(--color-pearl);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+}
+
+.photos__frame img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: var(--photo-x) var(--photo-y);
+  border-radius: calc(var(--radius) - 2px);
+}

@@ -1,0 +1,82 @@
+.family {
+  background: var(--color-ivory);
+}
+
+.family__opening {
+  margin-top: var(--space-8);
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: var(--text-xl);
+  color: var(--color-gold-text);
+}
+
+:lang(te) .family__opening {
+  font-family: var(--font-telugu);
+  font-style: normal;
+  font-size: var(--text-lg);
+}
+
+.family__message {
+  margin-top: var(--space-4);
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  line-height: 1.55;
+  color: var(--color-charcoal);
+}
+
+:lang(te) .family__message {
+  font-family: var(--font-telugu);
+  font-size: var(--text-lg);
+  line-height: 1.9;
+}
+
+.family__cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  margin-top: var(--space-12);
+}
+
+@media (min-width: 40rem) {
+  .family__cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.family-card {
+  padding: var(--space-8) var(--space-6);
+  background: var(--color-pearl);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  outline: 1px solid var(--color-line);
+  outline-offset: -0.5rem;
+}
+
+.family-card__label {
+  font-size: var(--text-sm);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold-text);
+}
+
+:lang(te) .family-card__label {
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.family-card__names {
+  margin-top: var(--space-3);
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  color: var(--color-forest);
+}
+
+.family-card__amp {
+  display: block;
+  font-style: italic;
+  font-size: var(--text-lg);
+  color: var(--color-gold-text);
+}

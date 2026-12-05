@@ -1,0 +1,111 @@
+/* Language selection screen */
+.lang-select {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--gutter);
+  background:
+    radial-gradient(ellipse at top, var(--color-pearl), transparent 70%),
+    var(--color-ivory);
+}
+
+.lang-select__card {
+  width: min(100%, 34rem);
+  padding: clamp(2rem, 6vw, 3.5rem) clamp(1.25rem, 5vw, 3rem);
+  text-align: center;
+  background: var(--color-pearl);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  /* inner fine gold frame */
+  outline: 1px solid var(--color-line);
+  outline-offset: -0.6rem;
+}
+
+.lang-select__tagline {
+  margin-top: var(--space-3);
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: var(--text-lg);
+  color: var(--color-charcoal-soft);
+}
+
+.lang-select__telugu {
+  margin-top: var(--space-3);
+  font-size: var(--text-lg);
+  color: var(--color-forest);
+}
+
+.lang-select__prompt {
+  margin-bottom: var(--space-6);
+  color: var(--color-charcoal-soft);
+  font-size: var(--text-sm);
+}
+
+.lang-select__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.lang-select__actions .btn {
+  min-width: 9rem;
+  font-size: var(--text-base);
+}
+
+/* Persistent language switcher */
+.lang-switcher {
+  position: fixed;
+  top: max(0.75rem, env(safe-area-inset-top));
+  right: max(0.75rem, env(safe-area-inset-right));
+  z-index: 50;
+  display: flex;
+  padding: 0.2rem;
+  background: rgba(255, 253, 248, 0.94);
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  box-shadow: var(--shadow-soft);
+}
+
+.lang-switcher button {
+  min-height: 2.5rem;
+  min-width: 4.5rem;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-charcoal);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition:
+    background-color var(--duration) var(--ease),
+    color var(--duration) var(--ease);
+}
+
+.lang-switcher button[aria-pressed='true'] {
+  background: var(--color-forest);
+  color: var(--color-pearl);
+}
+
+/* Invitation shell */
+.invitation-tagline {
+  margin-top: var(--space-3);
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: var(--text-xl);
+  color: var(--color-charcoal-soft);
+}
+
+:lang(te) .invitation-tagline {
+  font-family: var(--font-telugu);
+  font-style: normal;
+  font-size: var(--text-lg);
+}
+
+.placeholder-note {
+  margin-top: var(--space-8);
+  font-size: var(--text-sm);
+  color: var(--color-charcoal-soft);
+}
