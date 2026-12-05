@@ -19,18 +19,18 @@
       "displayName": "UNDEKOTI KRUPA RITHIKA",
       "teluguName": "ఉండేకోటి కృపా రిథికా",
       "fullNameConfirmed": true,
-      "qualification": "MDS",
-      "profession": "Dental Doctor"
+      "qualification": null,
+      "profession": null
     },
     "groom": {
-      "displayName": "TEJOVANTH",
+      "displayName": "DARLA TEJOVANTH",
       "teluguName": "తేజోవంత్",
-      "fullName": null,
+      "fullName": "Darla TEJOVANTH",
       "fullNameStatus": "TO_BE_CONFIRMED",
-      "qualification": "M.Tech in Civil Engineering",
-      "profession": "Government Employee",
-      "designation": "Assistant Executive Engineer",
-      "organization": "GHMC, Hyderabad"
+      "qualification": null,
+      "profession": null,
+      "designation": null,
+      "organization": null
     }
   },
   "families": {
@@ -54,8 +54,8 @@
       ]
     },
     "groomSide": {
-      "father": "VARAPRASAD",
-      "mother": "JYOTHI"
+      "father": "DARLA VARAPRASAD",
+      "mother": "DARLA JYOTHI"
     }
   },
   "events": {
@@ -74,7 +74,7 @@
       "time": null,
       "timeStatus": "TO_BE_DECIDED",
       "venueName": "White House Convention",
-      "address": "Appana Palli, Backside Hyundai showroom, Hyderabad Rd, Mahbubnagar, Telangana 509002, India",
+      "address": "Appana Palli, Backside TATA showroom, Hyderabad Rd, Mahbubnagar, Telangana 509002, India",
       "mapsUrl": "https://maps.app.goo.gl/XF7TqCy7hRsTKY358"
     }
   },
@@ -153,11 +153,11 @@
   "features": {
     "rsvp": { "enabled": false },
     "music": {
-      "enabled": false,
+      "enabled": true,
       "autoplay": false,
       "type": "Christian instrumental",
-      "audioPath": null,
-      "licenseConfirmed": false
+      "audioPath":"music.mp3" ,
+      "licenseConfirmed": true
     },
     "liveStream": {
       "enabled": true,
