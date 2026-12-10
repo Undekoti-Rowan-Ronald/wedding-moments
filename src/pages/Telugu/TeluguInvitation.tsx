@@ -7,6 +7,7 @@ import FamilyPhotos from '../../sections/FamilyPhotos'
 import Hero from '../../sections/Hero'
 import LiveStream from '../../sections/LiveStream'
 import PhotoAlbum from '../../sections/PhotoAlbum'
+import Programme from '../../sections/Programme'
 import Scripture from '../../sections/Scripture'
 import Venue from '../../sections/Venue'
 
@@ -21,6 +22,7 @@ export default function TeluguInvitation() {
       <Countdown language="te" />
       <Venue language="te" kind="ceremony" />
       <Venue language="te" kind="reception" />
+      <Programme language="te" />
       <LiveStream language="te" />
       <PhotoAlbum language="te" />
       <Activities language="te" />

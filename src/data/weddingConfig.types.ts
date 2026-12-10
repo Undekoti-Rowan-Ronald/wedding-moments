@@ -119,12 +119,14 @@ export interface WeddingConfig {
       maximumCount: number
       items: string[]
     }
-    illustrations: string[]
-    fonts: {
-      latinHeading: string
-      latinBody: string
-      telugu: string
-    }
+    
+   illustrations: string[]
+venuePhotos?: import('./programme.types').VenuePhotosConfig
+fonts: {
+  latinHeading: string
+  latinBody: string
+  telugu: string
+}
   }
   features: {
     rsvp: { enabled: boolean }
@@ -168,4 +170,5 @@ export interface WeddingConfig {
     analyticsEnabled: boolean
   }
   pendingInformation: string[]
+  programme?: import('./programme.types').ProgrammeConfig
 }

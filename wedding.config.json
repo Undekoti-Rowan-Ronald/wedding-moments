@@ -138,6 +138,17 @@
       "maximumCount": 2,
       "items": ["family_image.JPG"]
     },
+   "venuePhotos": {
+      "ceremony": {
+        "enabled": false,
+        "path": "chruch/chruch_image.jpg",
+        "alt": "Bethany MB Church",
+        "credit": null,
+        "width": 1600,
+        "height": 1067,
+        "position": "50% 50%"
+      }
+    },
     "illustrations": [
       "Fine-line church architecture",
       "Tasteful Christian cross",
@@ -154,7 +165,7 @@
     "rsvp": { "enabled": false },
     "music": {
       "enabled": true,
-      "autoplay": false,
+      "autoplay": true,
       "type": "Christian instrumental",
       "audioPath":"music.mp3" ,
       "licenseConfirmed": true
@@ -196,6 +207,78 @@
     "publishFamilyPhotosOnlyWithApproval": true,
     "analyticsEnabled": false
   },
+  "programme": {
+    "_help": "Edit activities here. To hide an activity set enabled to false. Order decides the sequence (1, 2, 3...). Leave any unknown value as null. Song lyrics show only when lyricsProvided is true. Bible verse text shows only when approved is true AND a translation name is given.",
+    "enabled": true,
+    "subtitle": "Every moment, every prayer, every song — a celebration of God's grace.",
+    "teluguSubtitle": "ప్రతి క్షణం, ప్రతి ప్రార్థన, ప్రతి పాట — దేవుని కృపకు వేడుక.",
+    "ceremony": {
+      "enabled": true,
+      "activities": [
+        {
+          "order": 1,
+          "title": "Opening Prayer",
+          "person": "Sample Person",
+          "time": "10:30"
+        },
+        {
+          "order": 2,
+          "title": "Special Song",
+          "person": "Sample Singer",
+          "song": {
+            "title": "Sample Song Title",
+            "performer": "Sample Singer",
+            "lyrics": "This is sample text\nfor testing only.\nLine three of the sample.",
+            "lyricsProvided": true
+          }
+        },
+        {
+          "order": 3,
+          "title": "Bible Reading",
+          "verse": {
+            "heading": "Reading",
+            "reference": "Sample Reference 1:1",
+            "text": "This is sample verse text for testing only.",
+            "translation": "TEST",
+            "approved": true
+          }
+        }
+      ]
+    },
+    "reception": {
+      "enabled": false,
+      "activities": [
+        {
+          "order": 1,
+          "title": "Opening Prayer",
+          "person": "Sample Person",
+          "time": "10:30"
+        },
+        {
+          "order": 2,
+          "title": "Special Song",
+          "person": "Sample Singer",
+          "song": {
+            "title": "Sample Song Title",
+            "performer": "Sample Singer",
+            "lyrics": "This is sample text\nfor testing only.\nLine three of the sample.",
+            "lyricsProvided": true
+          }
+        },
+        {
+          "order": 3,
+          "title": "Bible Reading",
+          "verse": {
+            "heading": "Reading",
+            "reference": "Sample Reference 1:1",
+            "text": "This is sample verse text for testing only.",
+            "translation": "TEST",
+            "approved": true
+          }
+        }
+      ]
+    }
+  },
   "pendingInformation": [
     "Groom's complete name and surname",
     "Church ceremony time",
@@ -212,4 +295,7 @@
     "Google Photos shared album link (add on or after the wedding day)"
   ]
   
+  
+  
 }
+

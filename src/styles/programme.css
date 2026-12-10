@@ -1,0 +1,224 @@
+.programme {
+  background: var(--color-ivory);
+}
+
+.prog-sheet {
+  max-width: 44rem;
+  margin: var(--space-12) auto 0;
+  padding: clamp(1.75rem, 5vw, 3rem) clamp(1.25rem, 5vw, 2.75rem);
+  background: var(--color-pearl);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  outline: 1px solid var(--color-line);
+  outline-offset: -0.5rem;
+  box-shadow: var(--shadow-soft);
+}
+
+/* The reception sheet is a touch warmer, so the two sheets are easy to tell apart */
+.prog-sheet--reception {
+  background: #fbf5e6;
+}
+
+.prog-sheet__kicker {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold-text);
+}
+
+:lang(te) .prog-sheet__kicker {
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.prog-sheet__title {
+  margin-top: var(--space-2);
+}
+
+.prog-sheet__ornament {
+  width: min(55vw, 11rem);
+  height: auto;
+  margin: var(--space-4) auto 0;
+  color: var(--color-gold);
+}
+
+.prog-sheet__cross {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: var(--space-4) auto 0;
+  color: var(--color-gold);
+}
+
+.prog-sheet__soon {
+  margin-top: var(--space-8);
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: var(--text-xl);
+  color: var(--color-charcoal-soft);
+}
+
+:lang(te) .prog-sheet__soon {
+  font-family: var(--font-telugu);
+  font-style: normal;
+  font-size: var(--text-lg);
+}
+
+/* Timeline */
+.prog-list {
+  position: relative;
+  margin: var(--space-8) 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.prog-list::before {
+  content: '';
+  position: absolute;
+  left: 0.45rem;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  width: 1px;
+  background: var(--color-line);
+}
+
+.prog-item {
+  position: relative;
+  padding: 0 0 var(--space-8) 2rem;
+}
+
+.prog-item:last-child {
+  padding-bottom: 0;
+}
+
+.prog-item::before {
+  content: '';
+  position: absolute;
+  left: 0.15rem;
+  top: 0.55rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  background: var(--color-pearl);
+  border: 1px solid var(--color-gold);
+  transform: rotate(45deg);
+}
+
+.prog-sheet--reception .prog-item::before {
+  background: #fbf5e6;
+}
+
+.prog-item__time {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--color-gold-text);
+}
+
+.prog-item__title {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--color-forest);
+}
+
+.prog-item__title:lang(te) {
+  font-family: var(--font-telugu);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.prog-item__person {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: var(--text-lg);
+  color: var(--color-charcoal-soft);
+}
+
+.prog-item__text,
+.prog-item__song,
+.prog-item__ref,
+.prog-item__notes {
+  margin-top: var(--space-2);
+  font-size: var(--text-base);
+  color: var(--color-charcoal);
+}
+
+.prog-item__song {
+  color: var(--color-charcoal-soft);
+}
+
+.prog-item__ref {
+  color: var(--color-charcoal-soft);
+}
+
+.prog-item__notes {
+  font-size: var(--text-sm);
+  font-style: italic;
+  color: var(--color-charcoal-soft);
+}
+
+/* Expandable lyrics and scripture */
+.prog-more {
+  margin-top: var(--space-3);
+  border-top: 1px solid var(--color-line);
+}
+
+.prog-more summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 2.75rem;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--color-gold-text);
+  cursor: pointer;
+  list-style: none;
+}
+
+.prog-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.prog-more summary::after {
+  content: '+';
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.prog-more[open] summary::after {
+  content: '−';
+}
+
+.prog-lyrics {
+  margin: 0 0 var(--space-3);
+  white-space: pre-line;
+  font-family: var(--font-body), 'Noto Sans Telugu', sans-serif;
+  font-size: var(--text-base);
+  line-height: 1.9;
+  color: var(--color-charcoal);
+}
+
+.prog-verse {
+  margin: 0 0 var(--space-3);
+}
+
+.prog-verse__text {
+  font-family: var(--font-heading), 'Noto Sans Telugu', serif;
+  font-style: italic;
+  font-size: var(--text-xl);
+  line-height: 1.5;
+  color: var(--color-forest);
+}
+
+.prog-verse__ref {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--color-gold-text);
+}
