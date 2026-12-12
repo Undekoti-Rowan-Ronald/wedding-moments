@@ -5,6 +5,7 @@ import type { Language } from '../hooks/useLanguage'
 import { buildIcs, downloadIcs } from '../utils/calendar'
 import { getDateParts } from '../utils/formatDate'
 import { formatClockTime } from '../utils/formatTime'
+import { localized } from '../utils/localize'
 import '../styles/sections.css'
 import '../styles/venue.css'
 
@@ -23,6 +24,10 @@ export default function Venue({ language, kind }: Props) {
   const pendingLabel = isTelugu ? languages.telugu.pendingTimeLabel : languages.english.pendingTimeLabel
   const timeKnown = event.time !== null
   const heading = kind === 'ceremony' ? text.theCeremony : text.theReception
+
+  // Telugu page: Telugu venue name and address when supplied, otherwise English
+  const venueName = localized(language, event.venueName, event.teluguVenueName)
+  const address = localized(language, event.address, event.teluguAddress)
 
   // The calendar button needs a real time and, if the config asks for it, a CONFIRMED status
   const calendar = features.calendarLinks
@@ -60,8 +65,8 @@ export default function Venue({ language, kind }: Props) {
 
         <Reveal delay={150}>
           <div className="venue__card">
-            <h3 className="venue__name" lang="en">
-              {event.venueName}
+            <h3 className="venue__name" lang={venueName.lang}>
+              {venueName.text}
             </h3>
 
             <div className="venue__rows">
@@ -81,8 +86,8 @@ export default function Venue({ language, kind }: Props) {
 
               <div>
                 <p className="venue__label">{text.venueLabel}</p>
-                <address className="venue__value venue__value--address" lang="en">
-                  {event.address}
+                <address className="venue__value venue__value--address" lang={address.lang}>
+                  {address.text}
                 </address>
               </div>
             </div>
@@ -93,7 +98,7 @@ export default function Venue({ language, kind }: Props) {
                 href={event.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${text.getDirections}: ${event.venueName}`}
+                aria-label={`${text.getDirections}: ${venueName.text}`}
               >
                 <svg className="btn__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" />

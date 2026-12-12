@@ -90,3 +90,8 @@
   height: 1.1rem;
   flex: none;
 }
+.venue__name:lang(te),
+.venue__value:lang(te) {
+  font-family: var(--font-telugu);
+  letter-spacing: 0;
+}

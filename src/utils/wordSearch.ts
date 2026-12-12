@@ -17,7 +17,15 @@ const DIRECTIONS: Cell[] = [
   [1, 0],
   [1, 1],
 ]
-const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
+// Common Telugu aksharas used to fill the empty cells of the Telugu puzzle
+const TELUGU_FILLER = ['అ','ఆ','ఇ','ఈ','ఉ','ఎ','ఏ','ఒ','క','గ','చ','జ','ట','త','ద','న','ప','బ','మ','య','ర','ల','వ','శ','స','హ','కా','మీ','రు','తె','నా','దా','రా','లా','వా','సా']
+
+/** A hidden word: `id` is what the guest sees in the list, `tokens` is one grid cell each. */
+export interface WordEntry {
+  id: string
+  tokens: string[]
+}
 
 function hashString(value: string): number {
   let hash = 2166136261
@@ -51,15 +59,36 @@ export function cleanWords(input: unknown): string[] {
   return [...seen].slice(0, 10)
 }
 
-function tryBuild(words: string[], size: number, seed: number): WordSearchPuzzle | null {
+export function englishEntries(words: string[]): WordEntry[] {
+  return words.map((word) => ({ id: word, tokens: word.split('') }))
+}
+
+/** Telugu words are written with a hyphen between aksharas, e.g. "వి-వా-హం" (one cell each). */
+export function cleanTeluguWords(input: unknown): WordEntry[] {
+  if (!Array.isArray(input)) return []
+  const seen = new Set<string>()
+  const entries: WordEntry[] = []
+  for (const item of input) {
+    if (typeof item !== 'string') continue
+    const tokens = item.split('-').map((part) => part.trim()).filter(Boolean)
+    const id = tokens.join('')
+    if (tokens.length < 2 || tokens.length > 10 || seen.has(id)) continue
+    seen.add(id)
+    entries.push({ id, tokens })
+  }
+  return entries.slice(0, 10)
+}
+
+function tryBuild(words: WordEntry[], size: number, seed: number, filler: string[]): WordSearchPuzzle | null {
   const random = makeRandom(seed)
   const grid: (string | null)[][] = Array.from({ length: size }, () =>
     Array<string | null>(size).fill(null),
   )
   const placements: Placement[] = []
-  const ordered = [...words].sort((a, b) => b.length - a.length)
+  const ordered = [...words].sort((a, b) => b.tokens.length - a.tokens.length)
 
-  for (const word of ordered) {
+  for (const entry of ordered) {
+    const word = entry.tokens
     let placed = false
     for (let attempt = 0; attempt < 400 && !placed; attempt++) {
       const [dr, dc] = DIRECTIONS[Math.floor(random() * DIRECTIONS.length)]
@@ -84,24 +113,28 @@ function tryBuild(words: string[], size: number, seed: number): WordSearchPuzzle
         grid[row + dr * i][col + dc * i] = word[i]
         cells.push([row + dr * i, col + dc * i])
       }
-      placements.push({ word, cells })
+      placements.push({ word: entry.id, cells })
       placed = true
     }
     if (!placed) return null
   }
 
   const filled = grid.map((line) =>
-    line.map((letter) => letter ?? ALPHABET[Math.floor(random() * ALPHABET.length)]),
+    line.map((letter) => letter ?? filler[Math.floor(random() * filler.length)]),
   )
   return { size, grid: filled, placements }
 }
 
-export function buildWordSearch(words: string[]): WordSearchPuzzle | null {
+export function buildWordSearch(
+  words: WordEntry[],
+  language: 'en' | 'te' = 'en',
+): WordSearchPuzzle | null {
   if (words.length === 0) return null
-  const size = Math.max(10, ...words.map((word) => word.length))
-  const base = hashString(words.join('|'))
+  const filler = language === 'te' ? TELUGU_FILLER : ALPHABET
+  const size = Math.max(10, ...words.map((word) => word.tokens.length))
+  const base = hashString(words.map((word) => word.id).join('|'))
   for (let offset = 0; offset < 50; offset++) {
-    const puzzle = tryBuild(words, size, base + offset)
+    const puzzle = tryBuild(words, size, base + offset, filler)
     if (puzzle) return puzzle
   }
   return null

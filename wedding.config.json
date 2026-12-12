@@ -1,5 +1,5 @@
 {
-  "_readme": "Edit values only. Keep the quotes, commas and brackets. Use null (no quotes) for unknown values. Dates are YYYY-MM-DD. Times are 24-hour HH:MM, for example 10:30. Never put private phone numbers or the family home address in this file: it is published with the website.",
+  "_readme": "Edit values only. Keep the quotes, commas and brackets. Use null (no quotes) for unknown values. Dates are YYYY-MM-DD. Times are 24-hour HH:MM, for example 10:30. Never put private phone numbers or the family home address in this file: it is published with the website. Fields that start with telugu are used on the Telugu page; if one is null, the English text is shown there.",
   "project": {
     "title": "The Undekoti Wedding",
     "tagline": "A Celebration of Love, Faith & Togetherness",
@@ -20,17 +20,23 @@
       "teluguName": "ఉండేకోటి కృపా రిథికా",
       "fullNameConfirmed": true,
       "qualification": null,
-      "profession": null
+      "profession": null,
+      "teluguQualification": null,
+      "teluguProfession": null
     },
     "groom": {
       "displayName": "DARLA TEJOVANTH",
-      "teluguName": "తేజోవంత్",
-      "fullName": "Darla TEJOVANTH",
-      "fullNameStatus": "TO_BE_CONFIRMED",
+      "teluguName": "దార్ల తేజోవంత్",
+      "fullName": "DARLA TEJOVANTH",
+      "fullNameStatus": "CONFIRMED",
       "qualification": null,
       "profession": null,
       "designation": null,
-      "organization": null
+      "organization": null,
+      "teluguQualification": null,
+      "teluguProfession": null,
+      "teluguDesignation": null,
+      "teluguOrganization": null
     }
   },
   "families": {
@@ -51,11 +57,15 @@
           "whatsapp": true,
           "publiclyDisplay": false
         }
-      ]
+      ],
+      "teluguFather": "ఉండేకోటి రిచర్డ్ ప్రేమ్ కుమార్",
+      "teluguMother": "నారిమల్ల సునీత గ్రేస్"
     },
     "groomSide": {
       "father": "DARLA VARAPRASAD",
-      "mother": "DARLA JYOTHI"
+      "mother": "DARLA JYOTHI",
+      "teluguFather": "దార్ల వరప్రసాద్",
+      "teluguMother": "దార్ల జ్యోతి"
     }
   },
   "events": {
@@ -66,7 +76,10 @@
       "timeStatus": "TO_BE_DECIDED",
       "venueName": "Bethany MB Church",
       "address": "CN-1-39/1, Bethany MB Church, Jadcherla, Telangana 509301, India",
-      "mapsUrl": "https://maps.app.goo.gl/qAMD3fReV2eDrzCG8"
+      "mapsUrl": "https://maps.app.goo.gl/qAMD3fReV2eDrzCG8",
+      "teluguName": "వివాహ వేడుక",
+      "teluguVenueName": "బేతనీ ఎం.బి. చర్చి",
+      "teluguAddress": "CN-1-39/1, బేతనీ ఎం.బి. చర్చి, జడ్చర్ల, తెలంగాణ 509301, భారతదేశం"
     },
     "reception": {
       "name": "Wedding Reception",
@@ -75,12 +88,18 @@
       "timeStatus": "TO_BE_DECIDED",
       "venueName": "White House Convention",
       "address": "Appana Palli, Backside TATA showroom, Hyderabad Rd, Mahbubnagar, Telangana 509002, India",
-      "mapsUrl": "https://maps.app.goo.gl/XF7TqCy7hRsTKY358"
+      "mapsUrl": "https://maps.app.goo.gl/XF7TqCy7hRsTKY358",
+      "teluguName": "వివాహ రిసెప్షన్",
+      "teluguVenueName": "వైట్ హౌస్ కన్వెన్షన్",
+      "teluguAddress": "అప్పన్నపల్లి, టాటా షోరూమ్ వెనుక, హైదరాబాద్ రోడ్, మహబూబ్‌నగర్, తెలంగాణ 509002, భారతదేశం"
     }
   },
   "languages": {
     "default": "en",
-    "available": ["en", "te"],
+    "available": [
+      "en",
+      "te"
+    ],
     "mode": "separate_complete_experiences",
     "english": {
       "invitationHeading": "The Undekoti Wedding",
@@ -136,9 +155,11 @@
     "optionalFamilyPhotos": {
       "enabled": true,
       "maximumCount": 2,
-      "items": ["family_image.JPG"]
+      "items": [
+        "family_image.JPG"
+      ]
     },
-   "venuePhotos": {
+    "venuePhotos": {
       "ceremony": {
         "enabled": false,
         "path": "chruch/chruch_image.jpg",
@@ -159,15 +180,28 @@
       "latinHeading": "Elegant serif",
       "latinBody": "Readable sans-serif",
       "telugu": "Noto Sans Telugu"
+    },
+    "monogram": {
+      "enabled": true,
+      "latin": [
+        "R",
+        "T"
+      ],
+      "telugu": [
+        "ర",
+        "త"
+      ]
     }
   },
   "features": {
-    "rsvp": { "enabled": false },
+    "rsvp": {
+      "enabled": false
+    },
     "music": {
       "enabled": true,
       "autoplay": true,
       "type": "Christian instrumental",
-      "audioPath":"music.mp3" ,
+      "audioPath": "music.mp3",
       "licenseConfirmed": true
     },
     "liveStream": {
@@ -179,10 +213,27 @@
       "url": "https://photos.app.goo.gl/jCWaz3Z7ZzbqagEr6",
       "guestsCanAdd": true
     },
-        "games": {
+    "games": {
       "wordSearch": {
         "enabled": true,
-        "words": ["LOVE", "FAITH", "BLESSING", "FAMILY", "BRIDE", "GROOM", "WEDDING"]
+        "words": [
+          "LOVE",
+          "FAITH",
+          "BLESSING",
+          "FAMILY",
+          "BRIDE",
+          "GROOM",
+          "WEDDING"
+        ],
+        "teluguWords": [
+          "ప్రే-మ",
+          "వి-శ్వా-సం",
+          "ఆ-శీ-ర్వా-దం",
+          "కు-టుం-బం",
+          "వ-ధు-వు",
+          "వ-రు-డు",
+          "వి-వా-హం"
+        ]
       },
       "memoryMatch": {
         "enabled": true
@@ -190,7 +241,9 @@
     },
     "languageSwitcher": true,
     "whatsappShare": true,
-    "qrCode": { "enabled": false },
+    "qrCode": {
+      "enabled": false
+    },
     "calendarLinks": {
       "enabled": true,
       "requireConfirmedEventTime": true
@@ -280,22 +333,15 @@
     }
   },
   "pendingInformation": [
-    "Groom's complete name and surname",
     "Church ceremony time",
     "Reception time",
     "Final approved English invitation wording",
     "Final Telugu translation and preferred Telugu name spellings",
     "Bible translation/version approval",
     "Whether one or two family photographs will be supplied",
-    "Whether licensed Christian instrumental audio will be supplied",
     "Whether any family contact number may be publicly displayed",
     "GitHub username and final repository name",
     "Whether a QR code is required",
-    "YouTube live stream link (add before or on the wedding day)",
-    "Google Photos shared album link (add on or after the wedding day)"
+    "Final Telugu translation and preferred Telugu spellings of names, venues and addresses"
   ]
-  
-  
-  
 }
-

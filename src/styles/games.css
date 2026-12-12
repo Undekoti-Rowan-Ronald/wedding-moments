@@ -181,3 +181,14 @@
   letter-spacing: 0.08em;
   color: var(--color-charcoal-soft);
 }
+/* Telugu word search: Telugu font, no letter spacing (it breaks joined letters) */
+.ws-grid:lang(te) .ws-cell {
+  font-family: var(--font-telugu);
+  line-height: 1;
+  letter-spacing: 0;
+  font-size: clamp(0.7rem, 3.2vw, 1rem);
+}
+.ws-words:lang(te) .ws-word {
+  font-family: var(--font-telugu);
+  letter-spacing: 0;
+}

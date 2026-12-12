@@ -187,3 +187,8 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+/* Letter spacing pulls Telugu letters apart and breaks joined shapes, so switch it off everywhere in Telugu */
+:lang(te),
+:lang(te) * {
+  letter-spacing: 0 !important;
+}

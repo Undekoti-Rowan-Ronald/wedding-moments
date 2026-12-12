@@ -12,7 +12,7 @@ function buildShareUrl(language: Language): string {
 }
 
 export default function Closing({ language }: { language: Language }) {
-  const { features, project } = weddingConfig
+  const { features, project, languages } = weddingConfig
   const text = uiText[language]
   const isTelugu = language === 'te'
 
@@ -67,7 +67,9 @@ export default function Closing({ language }: { language: Language }) {
           </Reveal>
         )}
 
-        <p className="closing__title">{project.title}</p>
+        <p className="closing__title" lang={isTelugu ? 'te' : 'en'}>
+          {isTelugu ? languages.telugu.invitationHeading : project.title}
+        </p>
 
         {import.meta.env.DEV && (
           <p className="dev-note" lang="en">

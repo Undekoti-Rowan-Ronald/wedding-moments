@@ -8,6 +8,16 @@ interface Props {
   onFinish: () => void
 }
 
+// Falling petals: fixed values so the pattern never changes between visits
+const PETALS = Array.from({ length: 16 }, (_, i) => ({
+  left: (i * 37 + 11) % 100,
+  size: 9 + ((i * 5) % 7),
+  duration: 11 + ((i * 3) % 7),
+  delay: -((i * 2.3) % 13),
+  drift: ((i * 29) % 60) - 30,
+  hue: i % 3,
+}))
+
 type Phase = 'idle' | 'opening' | 'leaving'
 
 // Timings in milliseconds (keep in sync with opening.css)
@@ -24,6 +34,15 @@ export default function EnvelopeOpening({ language, onFinish }: Props) {
   const heading = language === 'te' ? telugu.invitationHeading : english.invitationHeading
   const tagline = language === 'te' ? telugu.tagline : english.tagline
   const text = uiText[language]
+
+  // Two-letter monogram for the wax seal; falls back to the plain cross if not set up properly
+  const monogram = weddingConfig.design.monogram
+  const letters = language === 'te' ? monogram?.telugu : monogram?.latin
+  const showMonogram =
+    !!monogram?.enabled &&
+    Array.isArray(letters) &&
+    letters.length === 2 &&
+    letters.every((letter) => typeof letter === 'string' && letter.trim().length > 0)
 
   function clearTimers() {
     timers.current.forEach((id) => window.clearTimeout(id))
@@ -65,6 +84,25 @@ export default function EnvelopeOpening({ language, onFinish }: Props) {
 
   return (
     <div className={`opening opening--${phase}`} lang={language === 'te' ? 'te' : 'en'}>
+      <div className="opening__fx" aria-hidden="true">
+        <div className="opening__glow" />
+        {PETALS.map((petal, index) => (
+          <span
+            key={index}
+            className={`petal petal--${petal.hue}`}
+            style={
+              {
+                left: `${petal.left}%`,
+                width: `${petal.size}px`,
+                height: `${petal.size * 1.4}px`,
+                animationDuration: `${petal.duration}s`,
+                animationDelay: `${petal.delay}s`,
+                '--drift': `${petal.drift}px`,
+              } as React.CSSProperties
+            }
+          />
+        ))}
+      </div>
       <div className="opening__stage">
         <header className="opening__header">
           <h2>{heading}</h2>
@@ -119,13 +157,32 @@ export default function EnvelopeOpening({ language, onFinish }: Props) {
             />
             <circle cx="50" cy="50" r="34" fill="none" stroke="#c6a66b" strokeWidth="1.6" />
             <circle cx="50" cy="50" r="30" fill="none" stroke="#c6a66b" strokeWidth="0.6" opacity="0.7" />
-            <path
-              d="M50 28 V72 M34 43 H66"
-              fill="none"
-              stroke="#d9bf8a"
-              strokeWidth="5"
-              strokeLinecap="round"
-            />
+            {showMonogram && letters ? (
+              <g fill="#e6cf9c" textAnchor="middle" className="seal__monogram">
+                <text x="38" y="54" fontSize={language === 'te' ? 24 : 28}>
+                  {letters[0]}
+                </text>
+                <text x="62" y="54" fontSize={language === 'te' ? 24 : 28}>
+                  {letters[1]}
+                </text>
+                <path d="M50 33 V55" stroke="#d9bf8a" strokeWidth="0.8" />
+                <path
+                  d="M50 61 V72 M46 65 H54"
+                  fill="none"
+                  stroke="#d9bf8a"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+              </g>
+            ) : (
+              <path
+                d="M50 28 V72 M34 43 H66"
+                fill="none"
+                stroke="#d9bf8a"
+                strokeWidth="5"
+                strokeLinecap="round"
+              />
+            )}
           </svg>
         </div>
 

@@ -80,3 +80,9 @@
   font-size: var(--text-lg);
   color: var(--color-gold-text);
 }
+/* Telugu parent names */
+.family-card__names:lang(te),
+.family-card__names [lang='te'] {
+  font-family: var(--font-telugu);
+  letter-spacing: 0;
+}

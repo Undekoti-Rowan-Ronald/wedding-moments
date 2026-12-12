@@ -66,3 +66,7 @@
   letter-spacing: 0.12em;
   color: var(--color-charcoal-soft);
 }
+.closing__title:lang(te) {
+  font-family: var(--font-telugu);
+  letter-spacing: 0;
+}

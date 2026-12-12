@@ -3,20 +3,19 @@ import { uiText } from '../data/uiText'
 import { weddingConfig } from '../data/weddingConfig'
 import type { Language } from '../hooks/useLanguage'
 import { getDateParts } from '../utils/formatDate'
+import { localized } from '../utils/localize'
 import '../styles/hero.css'
 
 export default function Hero({ language }: { language: Language }) {
   const { project, couple, events, languages } = weddingConfig
   const text = uiText[language]
-  const isTelugu = language === 'te'
-  const copy = isTelugu ? languages.telugu : languages.english
+  const copy = language === 'te' ? languages.telugu : languages.english
   const date = getDateParts(project.date, language)
 
   // In Telugu, use the Telugu spelling when one is supplied; otherwise fall back to English
-  const brideName = (isTelugu && couple.bride.teluguName) || couple.bride.displayName
-  const groomName = (isTelugu && couple.groom.teluguName) || couple.groom.displayName
-  const brideLang = isTelugu && couple.bride.teluguName ? 'te' : 'en'
-  const groomLang = isTelugu && couple.groom.teluguName ? 'te' : 'en'
+  const bride = localized(language, couple.bride.displayName, couple.bride.teluguName)
+  const groom = localized(language, couple.groom.displayName, couple.groom.teluguName)
+  const venue = localized(language, events.ceremony.venueName, events.ceremony.teluguVenueName)
 
   // Delay between each element appearing: --i multiplied by 140ms in the CSS
   const step = (index: number) => ({ '--i': index }) as React.CSSProperties
@@ -42,12 +41,12 @@ export default function Hero({ language }: { language: Language }) {
         <FloralDivider className="hero__divider" />
 
         <div className="hero__names" data-reveal style={step(5)}>
-          <p className="hero__name" lang={brideLang}>
-            {brideName}
+          <p className="hero__name" lang={bride.lang}>
+            {bride.text}
           </p>
           <p className="hero__with">{text.with}</p>
-          <p className="hero__name" lang={groomLang}>
-            {groomName}
+          <p className="hero__name" lang={groom.lang}>
+            {groom.text}
           </p>
         </div>
 
@@ -56,7 +55,9 @@ export default function Hero({ language }: { language: Language }) {
           <p className="hero__date">
             {date.day} {date.month} {date.year}
           </p>
-          <p className="hero__venue">{events.ceremony.venueName}</p>
+          <p className="hero__venue" lang={venue.lang}>
+            {venue.text}
+          </p>
         </div>
       </div>
     </section>

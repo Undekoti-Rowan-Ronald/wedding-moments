@@ -3,7 +3,14 @@ import type { KeyboardEvent } from 'react'
 import Reveal from '../components/Reveal'
 import { weddingConfig } from '../data/weddingConfig'
 import type { Language } from '../hooks/useLanguage'
-import { buildWordSearch, cleanWords, findMatch, getLine } from '../utils/wordSearch'
+import {
+  buildWordSearch,
+  cleanTeluguWords,
+  cleanWords,
+  englishEntries,
+  findMatch,
+  getLine,
+} from '../utils/wordSearch'
 import type { Cell } from '../utils/wordSearch'
 import '../styles/games.css'
 import '../styles/sections.css'
@@ -22,7 +29,7 @@ const labels = {
   },
   te: {
     title: 'వివాహ పదాలను కనుగొనండి',
-    help: 'ఒక పదం మొదటి అక్షరాన్ని తాకి, ఆ తర్వాత చివరి అక్షరాన్ని తాకండి. పదాలు ఇంగ్లీష్‌లో ఉన్నాయి; అవి అడ్డంగా, నిలువుగా లేదా కుడివైపు కిందికి ఏటవాలుగా ఉంటాయి.',
+    help: 'ఒక పదం మొదటి అక్షరాన్ని తాకి, ఆ తర్వాత చివరి అక్షరాన్ని తాకండి. పదాలు అడ్డంగా, నిలువుగా లేదా కుడివైపు కిందికి ఏటవాలుగా ఉంటాయి.',
     gridLabel: 'పదాల గడి',
     wordsHeading: 'కనుగొనవలసిన పదాలు',
     foundPrefix: 'దొరికింది:',
@@ -35,13 +42,30 @@ const labels = {
 export default function WordSearch({ language }: { language: Language }) {
   const config = weddingConfig.features.games.wordSearch
   const text = labels[language]
-  const wordList = useMemo(() => cleanWords(config.words), [config.words])
-  const puzzle = useMemo(() => buildWordSearch(wordList), [wordList])
+  // Telugu page uses Telugu words when supplied; otherwise the English words
+  const entries = useMemo(() => {
+    if (language === 'te') {
+      const telugu = cleanTeluguWords(config.teluguWords)
+      if (telugu.length > 0) return { list: telugu, lang: 'te' as const }
+    }
+    return { list: englishEntries(cleanWords(config.words)), lang: 'en' as const }
+  }, [config.words, config.teluguWords, language])
+  const wordList = entries.list.map((entry) => entry.id)
+  const puzzle = useMemo(() => buildWordSearch(entries.list, entries.lang), [entries])
 
+  // Start fresh when the language (and so the puzzle) changes
+  const [puzzleKey, setPuzzleKey] = useState(entries.lang)
   const [start, setStart] = useState<Cell | null>(null)
   const [found, setFound] = useState<string[]>([])
   const [message, setMessage] = useState('')
   const [focusCell, setFocusCell] = useState<Cell>([0, 0])
+
+  if (puzzleKey !== entries.lang) {
+    setPuzzleKey(entries.lang)
+    setStart(null)
+    setFound([])
+    setMessage('')
+  }
 
   if (!config.enabled || !puzzle) return null
 
@@ -110,7 +134,7 @@ export default function WordSearch({ language }: { language: Language }) {
 
         <div
           className="ws-grid"
-          lang="en"
+          lang={entries.lang}
           role="group"
           aria-label={text.gridLabel}
           style={{ gridTemplateColumns: `repeat(${puzzle.size}, minmax(0, 1fr))` }}
@@ -130,7 +154,11 @@ export default function WordSearch({ language }: { language: Language }) {
                   type="button"
                   className={classes.join(' ')}
                   tabIndex={focusCell[0] === row && focusCell[1] === col ? 0 : -1}
-                  aria-label={`${letter}, row ${row + 1}, column ${col + 1}${isFound ? ', found' : ''}`}
+                  aria-label={
+                    language === 'te'
+                      ? `${letter}, వరుస ${row + 1}, నిలువు ${col + 1}${isFound ? ', దొరికింది' : ''}`
+                      : `${letter}, row ${row + 1}, column ${col + 1}${isFound ? ', found' : ''}`
+                  }
                   aria-pressed={isStart}
                   onFocus={() => setFocusCell([row, col])}
                   onKeyDown={(event) => handleKey(event, row, col)}
@@ -144,7 +172,7 @@ export default function WordSearch({ language }: { language: Language }) {
         </div>
 
         <p className="game__help">{text.wordsHeading}</p>
-        <ul className="ws-words" lang="en">
+        <ul className="ws-words" lang={entries.lang}>
           {wordList.map((word) => {
             const isFound = found.includes(word)
             return (

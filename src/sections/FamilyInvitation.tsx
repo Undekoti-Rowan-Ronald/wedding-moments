@@ -2,6 +2,7 @@ import Reveal from '../components/Reveal'
 import { uiText } from '../data/uiText'
 import { weddingConfig } from '../data/weddingConfig'
 import type { Language } from '../hooks/useLanguage'
+import { localized } from '../utils/localize'
 import '../styles/family.css'
 import '../styles/sections.css'
 
@@ -13,6 +14,11 @@ export default function FamilyInvitation({ language }: { language: Language }) {
   const opening = isTelugu ? languages.telugu.openingLine : languages.english.openingLine
   const message = isTelugu ? languages.telugu.familyInvitation : languages.english.familyInvitation
   const isDraft = isTelugu && languages.telugu.translationStatus.startsWith('DRAFT')
+
+  const brideFather = localized(language, families.brideSide.father, families.brideSide.teluguFather)
+  const brideMother = localized(language, families.brideSide.mother, families.brideSide.teluguMother)
+  const groomFather = localized(language, families.groomSide.father, families.groomSide.teluguFather)
+  const groomMother = localized(language, families.groomSide.mother, families.groomSide.teluguMother)
 
   return (
     <section className="section family" aria-labelledby="family-heading">
@@ -46,10 +52,10 @@ export default function FamilyInvitation({ language }: { language: Language }) {
           <Reveal delay={200}>
             <div className="family-card">
               <p className="family-card__label">{text.daughterOf}</p>
-              <p className="family-card__names" lang="en">
-                {families.brideSide.father}
+              <p className="family-card__names">
+                <span lang={brideFather.lang}>{brideFather.text}</span>
                 <span className="family-card__amp">&amp;</span>
-                {families.brideSide.mother}
+                <span lang={brideMother.lang}>{brideMother.text}</span>
               </p>
             </div>
           </Reveal>
@@ -57,10 +63,10 @@ export default function FamilyInvitation({ language }: { language: Language }) {
           <Reveal delay={350}>
             <div className="family-card">
               <p className="family-card__label">{text.sonOf}</p>
-              <p className="family-card__names" lang="en">
-                {families.groomSide.father}
+              <p className="family-card__names">
+                <span lang={groomFather.lang}>{groomFather.text}</span>
                 <span className="family-card__amp">&amp;</span>
-                {families.groomSide.mother}
+                <span lang={groomMother.lang}>{groomMother.text}</span>
               </p>
             </div>
           </Reveal>

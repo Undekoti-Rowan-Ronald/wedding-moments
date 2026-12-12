@@ -7,11 +7,14 @@ export interface ContactEntry {
 
 export interface EventDetails {
   name: string
+  teluguName?: string | null
   date: string
   time: string | null
   timeStatus: string
   venueName: string
+  teluguVenueName?: string | null
   address: string
+  teluguAddress?: string | null
   mapsUrl: string
 }
 
@@ -36,7 +39,9 @@ export interface WeddingConfig {
       teluguName?: string | null
       fullNameConfirmed: boolean
       qualification: string | null
+      teluguQualification?: string | null
       profession: string | null
+      teluguProfession?: string | null
     }
     groom: {
       displayName: string
@@ -44,21 +49,29 @@ export interface WeddingConfig {
       fullName: string | null
       fullNameStatus: string
       qualification: string | null
+      teluguQualification?: string | null
       profession: string | null
+      teluguProfession?: string | null
       designation: string | null
+      teluguDesignation?: string | null
       organization: string | null
+      teluguOrganization?: string | null
     }
   }
   families: {
     brideSide: {
       father: string
+      teluguFather?: string | null
       mother: string
+      teluguMother?: string | null
       brother: string | null
       contacts: ContactEntry[]
     }
     groomSide: {
       father: string
+      teluguFather?: string | null
       mother: string
+      teluguMother?: string | null
     }
   }
   events: {
@@ -114,19 +127,24 @@ export interface WeddingConfig {
     photographyPolicy: string
     stockPhotographyAllowed: boolean
     churchPhotoDisplay: boolean
+    /** Two letters shown on the wax seal: the English pair and the Telugu pair. */
+    monogram?: {
+      enabled: boolean
+      latin: string[]
+      telugu: string[]
+    }
     optionalFamilyPhotos: {
       enabled: boolean
       maximumCount: number
       items: string[]
     }
-    
-   illustrations: string[]
-venuePhotos?: import('./programme.types').VenuePhotosConfig
-fonts: {
-  latinHeading: string
-  latinBody: string
-  telugu: string
-}
+    venuePhotos?: import('./programme.types').VenuePhotosConfig
+    illustrations: string[]
+    fonts: {
+      latinHeading: string
+      latinBody: string
+      telugu: string
+    }
   }
   features: {
     rsvp: { enabled: boolean }
@@ -146,8 +164,13 @@ fonts: {
       url: string | null
       guestsCanAdd: boolean
     }
-      games: {
-      wordSearch: { enabled: boolean; words: string[] }
+    games: {
+      wordSearch: {
+        enabled: boolean
+        words: string[]
+        /** Telugu words with a hyphen between each akshara, for example "వి-వా-హం". */
+        teluguWords?: string[]
+      }
       memoryMatch: { enabled: boolean }
     }
     languageSwitcher: boolean
